@@ -36,8 +36,7 @@ export const MENU_DATA: CategoryGroup[] = [
         isThali: true,
         itemsIncluded: [
           "Bhata", "Dalma", "1 Masala Tarkari", "1 Besara Tarkari", "1 Bhaja",
-          "1 Chips", "Saga", "Badi Chura", "Khata", "Badam Chura",
-          "Aloo Bharta", "Baigana Bharta", "Tomato poda Chutney", "Pithau bhaja", "Jaau Kheeri"
+          "1 Chips", "Saga", "Badi Chura", "Aloo Bharta", "Baigana Bharta", "Tomato poda Chutney"
         ],
         image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=80"
       },
@@ -50,8 +49,7 @@ export const MENU_DATA: CategoryGroup[] = [
         isThali: true,
         itemsIncluded: [
           "Bhata", "Dalma", "2 Masala Tarkari", "2 Besara Tarkari", "2 Bhaja",
-          "1 Chips", "Saga", "Badi Chura", "Aloo Bharta", "Baigana Bharta",
-          "Badam Chura", "Tomato poda Chutney", "Khata", "Pithau Bhaja", "Jaau Kheeri", "Sweets"
+          "1 Chips", "Saga", "Badi Chura", "Aloo Bharta", "Baigana Bharta", "Tomato poda Chutney", "Sweets"
         ],
         image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"
       },
@@ -64,7 +62,7 @@ export const MENU_DATA: CategoryGroup[] = [
         isThali: true,
         note: "Occasionally Available",
         itemsIncluded: [
-          "Mitha Pulao", "Puri", "Dalma", "Potala Korma", "Khata",
+          "Mitha Pulao", "Puri", "Dalma", "Potala Korma",
           "Nadia Bara Tarkari", "Cashew Paneer", "Baigani", "Chhena Nadia Pachedi",
           "Dahi boondi", "Kheeri", "Sweets"
         ],
@@ -78,8 +76,7 @@ export const MENU_DATA: CategoryGroup[] = [
         isVeg: false,
         isThali: true,
         itemsIncluded: [
-          "Bhata", "Mutton Aloo Jhola", "Badi Chura", "Badam Chura", "Khata",
-          "Bhaja", "Pampad", "Dahi kakudi Raita", "Pithau Bhaja", "Jaau Kheeri"
+          "Bhata", "Mutton Aloo Jhola", "Badi Chura", "Bhaja", "Dahi kakudi Raita"
         ],
         image: "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=800&q=80"
       },
@@ -91,8 +88,7 @@ export const MENU_DATA: CategoryGroup[] = [
         isVeg: false,
         isThali: true,
         itemsIncluded: [
-          "Bhata", "Dalma", "Chicken Kassa", "Badi Chura", "Badam Chura",
-          "Khata", "Bhaja", "Pampad", "Pithau Bhaja", "Jaau Kheeri"
+          "Bhata", "Dalma", "Chicken Kassa", "Badi Chura", "Bhaja"
         ],
         image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80"
       },
@@ -104,61 +100,31 @@ export const MENU_DATA: CategoryGroup[] = [
         isVeg: false,
         isThali: true,
         itemsIncluded: [
-          "Bhata", "Dalma", "Machha Besara / Dahi Machha", "Badi Chura", "Badam Chura",
-          "Khata", "Bhaja", "Pampad", "Pithau Bhaja", "Jaau Kheeri"
+          "Bhata", "Dalma", "Machha Besara / Dahi Machha", "Badi Chura", "Bhaja"
         ],
         image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80"
       },
       {
-        id: "thali-nai-pohala",
-        name: "Nai Pohala Thali",
-        price: 380,
-        category: "Lunch Thalis",
-        isVeg: false,
-        isThali: true,
-        itemsIncluded: [
-          "Bhata", "Dalma", "Pohola Machha Ambula Besara", "Badi Chura", "Badam Chura",
-          "Khata", "Bhaja", "Pampad", "Pithau Bhaja", "Jaau Kheeri"
-        ],
-        image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80"
-      },
-      {
         id: "thali-chingudi-rassa",
         name: "Chingudi Rassa Thali",
-        price: 580,
+        price: 550,
         category: "Lunch Thalis",
         isVeg: false,
         isThali: true,
         itemsIncluded: [
-          "Bhata", "Dalma", "Nai Chingudi Besara/Janhi Chingudi", "Badi Chura",
-          "Badam Chura", "Khata", "Bhaja", "Pithau Bhaja", "Jaau Kheeri", "Pampad"
+          "Bhata", "Dalma", "Nai Chingudi Besara/Janhi Chingudi", "Badi Chura", "Bhaja"
         ],
         image: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=800&q=80"
       },
       {
-        id: "thali-desi-chicken",
-        name: "Desi Chicken Thali",
-        price: 520,
+        id: "thali-kankada",
+        name: "Kankada Thali",
+        price: 550,
         category: "Lunch Thalis",
         isVeg: false,
         isThali: true,
         itemsIncluded: [
-          "Bhata", "Dalma", "Desi Chicken Aloo Jholo / kassa", "Badi Chura",
-          "Badam Chura", "Khata", "Bhaja", "Pampad", "Pithau Bhaja", "Jaau Kheeri"
-        ],
-        image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: "thali-spl-non-veg",
-        name: "Special Non-Veg Thali",
-        price: 590,
-        category: "Lunch Thalis",
-        isVeg: false,
-        isThali: true,
-        itemsIncluded: [
-          "Bhata", "Dalma", "2pc Chicken Kassa", "Chuna Machha Besara", "1pc Rohi Machha Besara",
-          "Chengudi Chhecha", "Badi Chura", "Badam Chura", "Khata", "Bhaja",
-          "Pithau Bhaja", "Pampad", "Jaau Kheeri", "Sweets"
+          "Bhata", "Dalma", "Kankada Tarkari", "Badi Chura", "Bhaja", "Salad"
         ],
         image: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80"
       }
@@ -173,28 +139,26 @@ export const MENU_DATA: CategoryGroup[] = [
       {
         id: "pakhala-veg",
         name: "Veg Pakhala Pasara",
-        price: 360,
+        price: 350,
         category: "Pakhala Special",
         isVeg: true,
         isThali: true,
         itemsIncluded: [
           "Dahi Pakhala", "1 Besara Tarkari (Dry)", "1 Masala Tarkari (Dry)", "2 Bhaja", "1 Chips",
-          "Badam chura", "Badi Chura", "Aloo Bharta", "Baigana Bharta", "Tomato poda Chutney",
-          "Saga", "Pithau Bhaja", "Khata", "Pampad"
+          "Badi Chura", "Aloo Bharta", "Tomato poda Chutney", "Saga"
         ],
         image: "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: "pakhala-nonveg",
         name: "Non-Veg Pakhala Pasara",
-        price: 540,
+        price: 550,
         category: "Pakhala Special",
         isVeg: false,
         isThali: true,
         itemsIncluded: [
           "Dahi Pakhala", "Chicken Kassa (2pc)", "machha bhaja (1 pc)", "chingudi Chhecha",
-          "Chuna Machha besara(Dry)", "badi chura", "Badam Chura", "Khata", "Bhaja",
-          "Pampad", "Pithau bhaja"
+          "badi chura", "Bhaja"
         ],
         image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"
       }
@@ -218,7 +182,6 @@ export const MENU_DATA: CategoryGroup[] = [
       { id: "veg-phula-kobi-rasa", name: "Phula kobi aloo rasa", price: 190, category: "Veg", isVeg: true },
       { id: "veg-nadia-bara", name: "Nadia bara", price: 220, category: "Veg", isVeg: true },
       { id: "veg-chhena-nadia-pachedi", name: "Chhena Nadia pachedi", price: 280, category: "Veg", isVeg: true },
-      { id: "veg-kakharu-phula-bhaja", name: "Kakharu phula bhaja", price: 40, category: "Veg", isVeg: true },
       { id: "veg-dahi-kakudi-raita", name: "Dahi kakudi raita", price: 90, category: "Veg", isVeg: true },
       { id: "veg-salad", name: "Vegetable salad", price: 70, category: "Veg", isVeg: true },
       { id: "veg-roti", name: "Roti", price: 20, category: "Veg", isVeg: true },
@@ -495,8 +458,8 @@ export const BUSINESS_INFO = {
   name: "Taste of Odisha",
   tagline: "Authentic Flavours of Odisha",
   subTagline: "Traditional Odia cuisine, seafood and regional favourites served with the warmth of Odisha.",
-  phone: "9717111345",
-  phoneFormatted: "+91 9717111345",
+  phone: "9873111345",
+  phoneFormatted: "+91 9873111345",
   email: "hellotasteofodisha@gmail.com",
   address: {
     line1: "C85, West Rajeev Nagar",
@@ -505,6 +468,9 @@ export const BUSINESS_INFO = {
     pincode: "122001",
     full: "C85, West Rajeev Nagar, New Mata Road, Sector 12, Gurgaon 122001"
   },
-  whatsappMessage: "Hi Taste of Odisha, I would like to know more about your menu.",
-  services: "Seafood and special Odia/Odiya cuisine"
+  whatsappMessage: "Hi Taste of Odisha, I would like to place an order.",
+  services: "Seafood and special Odia/Odiya cuisine",
+  upiId: "9873111345@okbizaxis",
+  upiName: "Arnapurna Caters",
+  qrAsset: "/assets/payment-qr.png"
 };

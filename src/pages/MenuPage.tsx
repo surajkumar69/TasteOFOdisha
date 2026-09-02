@@ -1,7 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, Utensils } from 'lucide-react';
-import { MENU_DATA, CategoryGroup } from '../data/menu';
+import { Search, Utensils, ShoppingBag } from 'lucide-react';
+import { MENU_DATA, CategoryGroup, MenuItem } from '../data/menu';
+import { OrderModal } from '../components/OrderModal';
 
 export const MenuPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -10,6 +11,14 @@ export const MenuPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [dietFilter, setDietFilter] = useState<'ALL' | 'VEG' | 'NON_VEG'>('ALL');
+
+  const [selectedItemForOrder, setSelectedItemForOrder] = useState<MenuItem | null>(null);
+  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+
+  const handleOrderClick = (item: MenuItem) => {
+    setSelectedItemForOrder(item);
+    setIsOrderModalOpen(true);
+  };
 
   useEffect(() => {
     const cat = searchParams.get('category');
@@ -28,10 +37,8 @@ export const MenuPage: React.FC = () => {
     setSearchParams(searchParams);
   };
 
-  // Flattened items for search or categorized list
   const filteredGroups = useMemo(() => {
     return MENU_DATA.map((group) => {
-      // Check if group matches category tab
       const isGroupSelected = 
         selectedCategory === 'ALL' || 
         group.title.toLowerCase().includes(selectedCategory.toLowerCase()) ||
@@ -40,11 +47,9 @@ export const MenuPage: React.FC = () => {
       if (!isGroupSelected) return null;
 
       const items = group.items.filter((item) => {
-        // Diet Filter
         if (dietFilter === 'VEG' && !item.isVeg) return false;
         if (dietFilter === 'NON_VEG' && item.isVeg) return false;
 
-        // Search Query
         if (searchQuery.trim() !== '') {
           const q = searchQuery.toLowerCase();
           const matchesName = item.name.toLowerCase().includes(q);
@@ -85,7 +90,7 @@ export const MenuPage: React.FC = () => {
           </h1>
 
           <p className="max-w-2xl mx-auto text-stone-300 text-sm sm:text-base font-light">
-            Every item, thali composition, and price is directly extracted from our official 14-page menu. Prepared fresh using traditional brass utensils and stone-ground spices.
+            Every item, thali composition, and price is directly extracted from our official menu. Prepared fresh using traditional recipes and spices.
           </p>
         </div>
       </div>
@@ -102,7 +107,7 @@ export const MenuPage: React.FC = () => {
               <Search className="w-5 h-5 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search dishes (e.g. Mutton, Pakhala, Chingudi, Dalma, Poda)..."
+                placeholder="Search dishes (e.g. Kankada, Mutton, Pakhala, Chingudi, Dalma)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-11 pr-4 py-3 bg-brand-cream rounded-xl border border-stone-300 text-brand-dark text-sm focus:outline-none focus:ring-2 focus:ring-brand-maroon"
@@ -155,7 +160,7 @@ export const MenuPage: React.FC = () => {
 
           </div>
 
-          {/* Category Tabs (Horizontally Scrollable) */}
+          {/* Category Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 pt-2 scrollbar-none border-t border-stone-100">
             <button
               onClick={() => handleCategoryChange('ALL')}
@@ -204,7 +209,7 @@ export const MenuPage: React.FC = () => {
           )}
         </div>
 
-        {/* Menu Items List Grouped by Category */}
+        {/* Menu Items List */}
         {filteredGroups.length === 0 ? (
           <div className="bg-white rounded-2xl p-12 text-center border border-stone-200 my-8 space-y-3">
             <Utensils className="w-10 h-10 text-stone-300 mx-auto" />
@@ -251,7 +256,6 @@ export const MenuPage: React.FC = () => {
                         <div className="flex items-start justify-between gap-3">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              {/* Veg / Non-Veg Indicator Icon */}
                               <span className={`w-3.5 h-3.5 rounded-sm flex items-center justify-center border p-0.5 shrink-0 ${
                                 item.isVeg ? 'border-emerald-600' : 'border-red-600'
                               }`}>
@@ -306,6 +310,21 @@ export const MenuPage: React.FC = () => {
                         )}
                       </div>
 
+                      {/* ORDER NOW BUTTON FOR THALIS & ITEMS */}
+                      <div className="pt-4 mt-3 border-t border-stone-100 flex items-center justify-between">
+                        <span className="text-xs font-bold text-stone-500">
+                          {item.isThali ? 'Thali Combo' : item.category}
+                        </span>
+
+                        <button
+                          onClick={() => handleOrderClick(item)}
+                          className="inline-flex items-center gap-1.5 bg-brand-maroon hover:bg-brand-maroon-dark text-white font-bold text-xs px-3.5 py-2 rounded-lg shadow-sm transition-transform hover:scale-105"
+                        >
+                          <ShoppingBag className="w-3.5 h-3.5 text-brand-gold" />
+                          <span>ORDER NOW</span>
+                        </button>
+                      </div>
+
                     </div>
                   ))}
                 </div>
@@ -316,6 +335,14 @@ export const MenuPage: React.FC = () => {
         )}
 
       </div>
+
+      {/* Global Order Modal */}
+      <OrderModal
+        isOpen={isOrderModalOpen}
+        onClose={() => setIsOrderModalOpen(false)}
+        initialItem={selectedItemForOrder}
+      />
+
     </div>
   );
 };

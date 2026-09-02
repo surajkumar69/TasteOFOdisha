@@ -72,15 +72,15 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs text-stone-400">
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" />
-                <span>Traditional Odia Thali (Veg & Non-Veg)</span>
+                <span>Kankada Thali & Chingudi Rassa</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" />
+                <span>Traditional Odia Thalis</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" />
                 <span>Dahi Pakhala Pasara</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" />
-                <span>Chingudi Rassa & Ambula Besara</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" />

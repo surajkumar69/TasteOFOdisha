@@ -1,12 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, ArrowRight, Sparkles, UtensilsCrossed, Calendar, CheckCircle2, ChevronRight } from 'lucide-react';
-import { BUSINESS_INFO, MENU_DATA } from '../data/menu';
+import { Phone, ArrowRight, Sparkles, UtensilsCrossed, Calendar, CheckCircle2, ChevronRight, ShoppingBag } from 'lucide-react';
+import { BUSINESS_INFO, MENU_DATA, MenuItem } from '../data/menu';
+import { OrderModal } from '../components/OrderModal';
 
 export const HomePage: React.FC = () => {
-  // Extract specific thalis and signature dishes from MENU_DATA
-  const lunchThaliCategory = MENU_DATA.find(c => c.id === 'lunch-thali');
-  const featuredThalis = lunchThaliCategory ? lunchThaliCategory.items.slice(0, 6) : [];
+  const [selectedThaliForOrder, setSelectedThaliForOrder] = useState<MenuItem | null>(null);
+  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+
+  // Extract active Thalis from MENU_DATA
+  const lunchThaliCategory = MENU_DATA.find((c) => c.id === 'lunch-thali');
+  const activeThalis = lunchThaliCategory ? lunchThaliCategory.items : [];
+
+  const handleOrderThali = (thali: MenuItem) => {
+    setSelectedThaliForOrder(thali);
+    setIsOrderModalOpen(true);
+  };
 
   const signatureDishes = [
     {
@@ -25,9 +34,9 @@ export const HomePage: React.FC = () => {
     },
     {
       name: "Veg Pakhala Pasara",
-      price: "₹360",
+      price: "₹350",
       category: "Pakhala Special",
-      description: "Cooling spiced Dahi Pakhala served with 14 authentic sides & chutneys.",
+      description: "Cooling spiced Dahi Pakhala served with traditional sides & chutneys.",
       image: "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=600&q=80"
     },
     {
@@ -42,7 +51,7 @@ export const HomePage: React.FC = () => {
   const featuredCategories = [
     {
       title: "Odia Thali",
-      desc: "Complete balanced platter served with Bhata, Dalma, Tarkari, Saga, and Kheeri.",
+      desc: "Complete balanced platter served with Bhata, Dalma, Tarkari, Saga, and Sweets.",
       image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80",
       link: "/menu?category=Lunch Thalis"
     },
@@ -71,7 +80,6 @@ export const HomePage: React.FC = () => {
       
       {/* SECTION 1 — HERO */}
       <section className="relative min-h-[90vh] flex items-center justify-center bg-brand-dark overflow-hidden pt-24 pb-16">
-        {/* Hero Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=2000&q=85"
@@ -81,7 +89,6 @@ export const HomePage: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/70 to-black/60" />
         </div>
 
-        {/* Hero Content */}
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white space-y-6">
           
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-maroon/80 border border-brand-gold/50 backdrop-blur-md text-brand-gold text-xs sm:text-sm tracking-widest uppercase font-semibold">
@@ -97,13 +104,13 @@ export const HomePage: React.FC = () => {
           </h1>
 
           <p className="max-w-2xl mx-auto text-base sm:text-xl text-stone-200 font-light leading-relaxed">
-            Experience the rich flavours of Odisha with traditional Odia cuisine, coastal seafood and regional favourites served with warmth in Gurgaon.
+            Experience the rich flavours of Odisha with traditional Odia cuisine, seafood and regional favourites served with warmth in Gurgaon.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/menu"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-maroon hover:bg-brand-maroon-light text-white font-medium text-base px-8 py-4 rounded-full border border-brand-gold/50 shadow-xl transition-all hover:scale-105 focus:ring-4 focus:ring-brand-gold/40"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-maroon hover:bg-brand-maroon-light text-white font-medium text-base px-8 py-4 rounded-full border border-brand-gold/50 shadow-xl transition-all hover:scale-105"
             >
               <span>Explore Our Menu</span>
               <ArrowRight className="w-5 h-5 text-brand-gold" />
@@ -114,11 +121,10 @@ export const HomePage: React.FC = () => {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 text-white font-medium text-base px-8 py-4 rounded-full border border-white/30 backdrop-blur-md transition-all hover:scale-105"
             >
               <Phone className="w-5 h-5 text-brand-gold" />
-              <span>Call to Order: {BUSINESS_INFO.phone}</span>
+              <span>Call to Order: {BUSINESS_INFO.phoneFormatted}</span>
             </a>
           </div>
 
-          {/* Quick Business Highlights */}
           <div className="pt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto border-t border-white/10 text-stone-300 text-xs sm:text-sm">
             <div className="flex items-center justify-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-brand-gold shrink-0" />
@@ -263,7 +269,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 4 — THALI SECTION */}
+      {/* SECTION 4 — THALI SECTION WITH ORDER NOW BUTTON FOR EVERY ACTIVE THALI */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="text-brand-terracotta text-xs font-bold uppercase tracking-widest">
@@ -273,12 +279,12 @@ export const HomePage: React.FC = () => {
             Traditional Odia Thalis
           </h2>
           <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-            Prepared fresh daily for lunch and dinner. Every thali includes rice, dalma, authentic gravies, fried accompaniments, chutneys, and Kheeri.
+            Prepared fresh daily for lunch and dinner. Every active thali includes rice, dalma, authentic gravies, and delicious accompaniments.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featuredThalis.map((thali) => (
+          {activeThalis.map((thali) => (
             <div
               key={thali.id}
               className="bg-white rounded-2xl overflow-hidden border border-amber-900/10 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
@@ -333,14 +339,15 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
+              {/* ORDER NOW BUTTON FOR EVERY ACTIVE THALI */}
               <div className="p-6 pt-0">
-                <Link
-                  to="/menu"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-brand-maroon hover:bg-brand-maroon-dark text-white font-medium text-sm py-2.5 rounded-xl transition-colors"
+                <button
+                  onClick={() => handleOrderThali(thali)}
+                  className="w-full inline-flex items-center justify-center gap-2 bg-brand-maroon hover:bg-brand-maroon-dark text-white font-bold text-sm py-3 rounded-xl shadow transition-transform hover:scale-[1.02]"
                 >
-                  <span>Order / View Full Menu</span>
-                  <ArrowRight className="w-4 h-4 text-brand-gold" />
-                </Link>
+                  <ShoppingBag className="w-4 h-4 text-brand-gold" />
+                  <span>ORDER NOW (₹{thali.price})</span>
+                </button>
               </div>
             </div>
           ))}
@@ -351,7 +358,7 @@ export const HomePage: React.FC = () => {
             to="/menu"
             className="inline-flex items-center gap-3 bg-brand-cream-dark hover:bg-brand-cream-muted text-brand-dark font-semibold px-8 py-3.5 rounded-full border border-amber-900/20 transition-all hover:scale-105"
           >
-            <span>Explore All 14 Thali Options in Menu</span>
+            <span>Explore All Thali Options in Menu</span>
             <ArrowRight className="w-4 h-4 text-brand-maroon" />
           </Link>
         </div>
@@ -387,7 +394,7 @@ export const HomePage: React.FC = () => {
                 className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-medium text-sm px-6 py-3.5 rounded-full border border-white/20 transition-all"
               >
                 <Phone className="w-4 h-4 text-brand-gold" />
-                <span>Call {BUSINESS_INFO.phone}</span>
+                <span>Call {BUSINESS_INFO.phoneFormatted}</span>
               </a>
             </div>
           </div>
@@ -402,7 +409,7 @@ export const HomePage: React.FC = () => {
             Bring the Taste of Odisha to Your Table
           </h2>
           <p className="text-stone-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-            Explore our extensive menu featuring all traditional preparations or get in touch for catering and party orders.
+            Explore our menu featuring all traditional preparations or get in touch for catering and party orders.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
@@ -417,11 +424,18 @@ export const HomePage: React.FC = () => {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-cream hover:bg-brand-cream-muted text-brand-dark font-semibold px-8 py-3.5 rounded-full border border-stone-300 transition-colors"
             >
               <Phone className="w-4 h-4 text-brand-maroon" />
-              <span>Call {BUSINESS_INFO.phone}</span>
+              <span>Call {BUSINESS_INFO.phoneFormatted}</span>
             </a>
           </div>
         </div>
       </section>
+
+      {/* Global Order Modal */}
+      <OrderModal
+        isOpen={isOrderModalOpen}
+        onClose={() => setIsOrderModalOpen(false)}
+        initialItem={selectedThaliForOrder}
+      />
 
     </div>
   );
